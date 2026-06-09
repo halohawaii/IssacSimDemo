@@ -1,0 +1,18 @@
+env_isaacsim/
+env_isaacsim_old/
+__pycache__/
+*.pyc
+.vscode/settings.json
+*.log
+install.log
+output/
+cache/
+kit/logs/
+kit/data/
+
+# Installers / local-only
+*.exe
+python-*/
+
+# Omniverse thumbnails cache
+**/.thumbs/

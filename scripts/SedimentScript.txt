@@ -1,0 +1,7 @@
+import os
+os.chdir(r"d:/portfolio/IssacSimDemo")  # rootPath — 改成你的项目根目录
+
+exec(open("scripts/mix_precipitate_demo.py", encoding="utf-8").read())
+precipitate_bootstrap()   # 内部会自动 Stop，再 setup + start
+
+# 然后手动点 Play，拉开隔板让液体混合

@@ -1,0 +1,51 @@
+#usda 1.0
+(
+    defaultPrim = "TestTube"
+)
+
+def Xform "TestTube" (
+    prepend references = @../models/testTube.fbx@
+)
+{
+    over "pCylinder1"
+    {
+        over "pCylinder1" (
+            prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysxCollisionAPI", "PhysxTriangleMeshCollisionAPI", "PhysicsMeshCollisionAPI"]
+        )
+        {
+            token interpolateBoundary = "edgeAndCorner"
+            rel material:binding = </TestTube/Looks> (
+                bindMaterialAs = "strongerThanDescendants"
+            )
+            uniform token physics:approximation = "none"
+            bool physics:collisionEnabled = 1
+            uniform token subdivisionScheme = "catmullClark"
+            token triangleSubdivisionRule = "catmullClark"
+        }
+    }
+
+    over "Looks"
+    {
+        def Material "Glass"
+        {
+            token outputs:mdl:displacement.connect = </TestTube/Looks/Glass/Shader.outputs:out>
+            token outputs:mdl:surface.connect = </TestTube/Looks/Glass/Shader.outputs:out>
+            token outputs:mdl:volume.connect = </TestTube/Looks/Glass/Shader.outputs:out>
+
+            def Shader "Shader"
+            {
+                uniform token info:implementationSource = "sourceAsset"
+                uniform asset info:mdl:sourceAsset = @OmniGlass.mdl@
+                uniform token info:mdl:sourceAsset:subIdentifier = "OmniGlass"
+                float inputs:depth = 0.35
+                color3f inputs:glass_color = (0.92, 0.96, 1)
+                float inputs:glass_ior = 1.45
+                bool inputs:thin_walled = 0
+                token outputs:out (
+                    renderType = "material"
+                )
+            }
+        }
+    }
+}
+

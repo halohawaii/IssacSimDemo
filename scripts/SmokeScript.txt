@@ -1,0 +1,7 @@
+import os
+os.chdir(r"d:/portfolio/IssacSimDemo")  # rootPath — 改成你的项目根目录
+
+exec(open("scripts/mix_fire_smoke_demo.py", encoding="utf-8").read())
+mix_fx_bootstrap()   # 内部会自动 Stop，再 reset + setup + start
+
+# 然后手动点 Play，拉开隔板让液体混合
